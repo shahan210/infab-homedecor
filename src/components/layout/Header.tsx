@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
+import Logo from "../../assests/Logo/infab_black.png";
 const navigation = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
@@ -24,10 +24,8 @@ const Header = () => {
       <nav className="container mx-auto px-4 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <span className="font-serif text-2xl font-semibold text-foreground tracking-tight">
-              Infab<span className="text-gold">Homedecore</span>
-            </span>
+          <Link to="/" className="flex items-center gap-2 overflow-hidden aspect-auto">
+            <img src={Logo} alt="Infab Homedecor" className="w-24"/>
           </Link>
 
           {/* Desktop Navigation */}

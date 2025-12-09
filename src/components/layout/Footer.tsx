@@ -1,5 +1,12 @@
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from "lucide-react";
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  Mail,
+  Phone,
+  MapPin,
+} from "lucide-react";
 
 const Footer = () => {
   return (
@@ -14,8 +21,8 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-secondary-foreground/70 text-sm leading-relaxed">
-              Transforming spaces into elegant sanctuaries. Premium home furnishings 
-              crafted for modern living.
+              Transforming spaces into elegant sanctuaries. Premium home
+              furnishings crafted for modern living.
             </p>
             <div className="flex gap-4 pt-2">
               <a
@@ -85,7 +92,7 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-gold shrink-0 mt-0.5" />
                 <span className="text-secondary-foreground/70 text-sm">
-                  123 Design Street, Interiors District, City 12345
+                  University road, Idimuzhikal, Chelembra, Malappuram district
                 </span>
               </li>
               <li className="flex items-center gap-3">
@@ -100,10 +107,10 @@ const Footer = () => {
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-gold shrink-0" />
                 <a
-                  href="mailto:info@Infab.com"
+                  href="mailto:infabhomedecor@gmail.com"
                   className="text-secondary-foreground/70 hover:text-gold transition-colors duration-200 text-sm"
                 >
-                  info@Infab.com
+                  infabhomedecor@gmail.com
                 </a>
               </li>
             </ul>

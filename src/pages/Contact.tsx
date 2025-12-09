@@ -47,8 +47,12 @@ const Contact = () => {
             <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mb-4 opacity-0 animate-fade-in-up">
               Get In Touch
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed opacity-0 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-              Have a question or ready to start your project? We'd love to hear from you.
+            <p
+              className="text-xl text-muted-foreground leading-relaxed opacity-0 animate-fade-in-up"
+              style={{ animationDelay: "0.2s" }}
+            >
+              Have a question or ready to start your project? We'd love to hear
+              from you.
             </p>
           </div>
         </div>
@@ -70,11 +74,15 @@ const Contact = () => {
                       <MapPin className="h-5 w-5 text-gold" />
                     </div>
                     <div>
-                      <h3 className="font-medium text-foreground mb-1">Address</h3>
+                      <h3 className="font-medium text-foreground mb-1">
+                        Address
+                      </h3>
                       <p className="text-muted-foreground text-sm">
-                        123 Design Street<br />
-                        Interiors District<br />
-                        City, State 12345
+                        Infab Home Decor, University road,
+                        <br />
+                        Idimuzhikal,
+                        <br />
+                        Malappuram, Kerala 673634
                       </p>
                     </div>
                   </div>
@@ -84,7 +92,9 @@ const Contact = () => {
                       <Phone className="h-5 w-5 text-gold" />
                     </div>
                     <div>
-                      <h3 className="font-medium text-foreground mb-1">Phone</h3>
+                      <h3 className="font-medium text-foreground mb-1">
+                        Phone
+                      </h3>
                       <a
                         href="tel:+1234567890"
                         className="text-muted-foreground text-sm hover:text-gold transition-colors"
@@ -99,12 +109,14 @@ const Contact = () => {
                       <Mail className="h-5 w-5 text-gold" />
                     </div>
                     <div>
-                      <h3 className="font-medium text-foreground mb-1">Email</h3>
+                      <h3 className="font-medium text-foreground mb-1">
+                        Email
+                      </h3>
                       <a
-                        href="mailto:info@Infab.com"
+                        href="mailto:infabhomedecor@gmail.com"
                         className="text-muted-foreground text-sm hover:text-gold transition-colors"
                       >
-                        info@Infab.com
+                        infabhomedecor@gmail.com
                       </a>
                     </div>
                   </div>
@@ -114,10 +126,14 @@ const Contact = () => {
                       <Clock className="h-5 w-5 text-gold" />
                     </div>
                     <div>
-                      <h3 className="font-medium text-foreground mb-1">Hours</h3>
+                      <h3 className="font-medium text-foreground mb-1">
+                        Hours
+                      </h3>
                       <p className="text-muted-foreground text-sm">
-                        Mon - Fri: 9:00 AM - 6:00 PM<br />
-                        Saturday: 10:00 AM - 4:00 PM<br />
+                        Mon - Fri: 9:00 AM - 6:00 PM
+                        <br />
+                        Saturday: 10:00 AM - 4:00 PM
+                        <br />
                         Sunday: Closed
                       </p>
                     </div>
@@ -225,13 +241,27 @@ const Contact = () => {
                     />
                   </div>
 
-                  <Button type="submit" variant="gold" size="lg" className="w-full md:w-auto">
+                  <Button
+                    type="submit"
+                    variant="gold"
+                    size="lg"
+                    className="w-full md:w-auto"
+                  >
                     Send Message
                   </Button>
                 </form>
               </div>
             </div>
           </div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3914.3237308874895!2d75.87558787452186!3d11.16364905193302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba651cca460782d%3A0xa22cda6a8fe84aa0!2sInfab%20Home%20Decor!5e0!3m2!1sen!2sin!4v1765268368411!5m2!1sen!2sin"
+            width="100%"
+            height="450"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </section>
     </Layout>

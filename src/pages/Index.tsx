@@ -8,13 +8,11 @@ import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import Image1 from "../assests/Image/Pic_7.jpg";
 import Image2 from "../assests/Image/Pic_4.jpg";
+import { motion, Variants } from "framer-motion";
+
 /**
- * Full Index page.
- *
- * - Replaces the previous "Explore" card grid with three stacked sections describing Infab's work.
- * - Adds a lightweight "Contact Us" navigation bar (looks like a small form but navigates to /contact)
- *   placed after the "Crafting Elegance Since 2010" section and before the final CTA.
- * - Keeps all existing sections (hero, collections, featured projects, about teaser, CTA) unchanged.
+ * Full Index page with Framer Motion reveal animations applied to sections
+ * (Hero section is intentionally left un-animated as requested).
  */
 
 const categories = [
@@ -44,13 +42,20 @@ const categories = [
   },
 ];
 
+// Framer Motion variants for reveal
+const revealVariants: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
 const Index: React.FC = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  // useEffect(() => {
+  //   window.scrollTo(0, 0);
+  // }, []);
+
   return (
     <Layout>
-      {/* Hero Section (unchanged) */}
+      {/* Hero Section (unchanged / no animation) */}
       <HeroSection
         title="Transform Your Space Into a Sanctuary"
         subtitle="Premium home furnishings crafted for modern living. Discover timeless elegance in every detail."
@@ -63,7 +68,14 @@ const Index: React.FC = () => {
       <section className="py-16 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 space-y-12">
           {/* Section 1: What We Do */}
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
+          <motion.div
+            initial={{ y: 10, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            variants={revealVariants}
+            className="grid lg:grid-cols-2 gap-8 items-center"
+          >
             <div>
               <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mb-4">
                 What We Do
@@ -88,10 +100,17 @@ const Index: React.FC = () => {
                 className="w-full h-full object-cover"
               />
             </div>
-          </div>
+          </motion.div>
 
           {/* Section 2: Our Approach */}
-          <div className="bg-cream-dark rounded-2xl p-8 md:p-12">
+          <motion.div
+            initial={{ y: 10, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            variants={revealVariants}
+            className="bg-cream-dark rounded-2xl p-8 md:p-12"
+          >
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div>
                 <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mb-4">
@@ -128,10 +147,17 @@ const Index: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Section 3: Why Choose Infab */}
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
+          <motion.div
+            initial={{ y: 10, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            variants={revealVariants}
+            className="grid lg:grid-cols-2 gap-8 items-center"
+          >
             <div className="order-2 lg:order-1">
               <div className="rounded-lg overflow-hidden aspect-[4/3]">
                 <img
@@ -186,12 +212,18 @@ const Index: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Categories Section (unchanged - exact as provided) */}
-      <section className="py-20 lg:py-28">
+      {/* Categories Section (unchanged content but animated reveal) */}
+      <motion.section
+        className="py-20 lg:py-28"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
+        variants={revealVariants}
+      >
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mb-4">
@@ -234,10 +266,16 @@ const Index: React.FC = () => {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Featured Projects Section (unchanged) */}
-      <section className="py-20 lg:py-28 bg-cream-dark">
+      {/* Featured Projects Section (animated) */}
+      <motion.section
+        className="py-20 lg:py-28 bg-cream-dark"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
+        variants={revealVariants}
+      >
         <div className="container mx-auto px-4 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
@@ -258,21 +296,36 @@ const Index: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.slice(0, 3).map((project, index) => (
-              <ProjectCard
+              <motion.div
                 key={(project as any).id}
-                {...project}
-                className="opacity-0 animate-fade-in"
-                style={
-                  { animationDelay: `${index * 0.15}s` } as React.CSSProperties
-                }
-              />
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: index * 0.08 }}
+              >
+                <ProjectCard
+                  {...project}
+                  className="opacity-0 animate-fade-in"
+                  style={
+                    {
+                      animationDelay: `${index * 0.15}s`,
+                    } as React.CSSProperties
+                  }
+                />
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* About Teaser (unchanged) */}
-      <section className="py-20 lg:py-28">
+      {/* About Teaser (animated) */}
+      <motion.section
+        className="py-20 lg:py-28"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
+        variants={revealVariants}
+      >
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="relative">
@@ -309,10 +362,16 @@ const Index: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* --- NEW: Lightweight Contact Navigation (not a full form) --- */}
-      <section className="py-12 lg:py-16">
+      {/* --- NEW: Lightweight Contact Navigation (not a full form) (animated) --- */}
+      <motion.section
+        className="py-12 lg:py-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
+        variants={revealVariants}
+      >
         <div className="container mx-auto px-4 lg:px-8">
           <div className="rounded-xl border border-border p-10 bg-background/70 backdrop-blur-sm shadow-sm">
             <div className="text-center space-y-4">
@@ -334,10 +393,16 @@ const Index: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* CTA Section (unchanged) */}
-      <section className="py-20 lg:py-28 bg-secondary">
+      {/* CTA Section (animated) */}
+      {/* <motion.section
+        className="py-20 lg:py-28 bg-secondary"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
+        variants={revealVariants}
+      >
         <div className="container mx-auto px-4 lg:px-8 text-center">
           <h2 className="font-serif text-3xl md:text-4xl font-semibold text-secondary-foreground mb-6">
             Ready to Transform Your Space?
@@ -353,7 +418,7 @@ const Index: React.FC = () => {
             </Link>
           </Button>
         </div>
-      </section>
+      </motion.section> */}
     </Layout>
   );
 };
