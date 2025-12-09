@@ -59,7 +59,7 @@ const HeroSection = ({
                   asChild
                   variant="outline"
                   size="lg"
-                  className="border-secondary-foreground/30 text-secondary-foreground hover:bg-secondary-foreground/10"
+                  className="border-secondary-foreground/30 text-black hover:bg-gray-300"
                 >
                   <Link to={secondaryAction.href}>{secondaryAction.text}</Link>
                 </Button>

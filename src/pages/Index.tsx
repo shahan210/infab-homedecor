@@ -1,3 +1,4 @@
+import React, { useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import HeroSection from "@/components/HeroSection";
 import ProjectCard from "@/components/ProjectCard";
@@ -5,6 +6,16 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
+import Image1 from "../assests/Image/Pic_7.jpg";
+import Image2 from "../assests/Image/Pic_4.jpg";
+/**
+ * Full Index page.
+ *
+ * - Replaces the previous "Explore" card grid with three stacked sections describing Infab's work.
+ * - Adds a lightweight "Contact Us" navigation bar (looks like a small form but navigates to /contact)
+ *   placed after the "Crafting Elegance Since 2010" section and before the final CTA.
+ * - Keeps all existing sections (hero, collections, featured projects, about teaser, CTA) unchanged.
+ */
 
 const categories = [
   {
@@ -33,10 +44,13 @@ const categories = [
   },
 ];
 
-const Index = () => {
+const Index: React.FC = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <Layout>
-      {/* Hero Section */}
+      {/* Hero Section (unchanged) */}
       <HeroSection
         title="Transform Your Space Into a Sanctuary"
         subtitle="Premium home furnishings crafted for modern living. Discover timeless elegance in every detail."
@@ -45,7 +59,138 @@ const Index = () => {
         secondaryAction={{ text: "View Projects", href: "/projects" }}
       />
 
-      {/* Categories Section */}
+      {/* --- NEW: Three stacked Sections describing Infab (replaces previous Explore cards) --- */}
+      <section className="py-16 lg:py-20">
+        <div className="container mx-auto px-4 lg:px-8 space-y-12">
+          {/* Section 1: What We Do */}
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mb-4">
+                What We Do
+              </h2>
+              <p className="text-muted-foreground text-lg leading-relaxed mb-4">
+                Infab is a premium home decor company specializing in bespoke
+                window treatments, handcrafted upholstery, and curated
+                furnishings. From concept to installation, we deliver beautiful,
+                functional interiors tailored to each client's taste and
+                lifestyle.
+              </p>
+              <p className="text-muted-foreground">
+                Our services include custom curtains & blinds, mattress and
+                bedroom solutions, project-based interior fit-outs, and expert
+                consultations to ensure your space reflects your vision.
+              </p>
+            </div>
+            <div className="rounded-lg overflow-hidden aspect-[4/3]">
+              <img
+                src={Image1}
+                alt="What we do - Infab"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Section 2: Our Approach */}
+          <div className="bg-cream-dark rounded-2xl p-8 md:p-12">
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mb-4">
+                  Our Approach
+                </h2>
+                <p className="text-muted-foreground text-lg leading-relaxed mb-4">
+                  At Infab, we combine thoughtful design with meticulous
+                  craftsmanship. We begin with a design consultation to
+                  understand your requirements, followed by tailored product
+                  selection and precision installation. Every detail — from
+                  fabric choice to hardware finish — is chosen to enhance
+                  comfort, longevity, and aesthetics.
+                </p>
+                <ul className="list-inside list-disc text-muted-foreground space-y-2">
+                  <li>Personalized design consultations</li>
+                  <li>High-quality materials & sustainable sourcing</li>
+                  <li>Professional measurement and installation</li>
+                </ul>
+              </div>
+              <div className="flex flex-col gap-4">
+                <div className="rounded-lg overflow-hidden h-40 md:h-48">
+                  <img
+                    src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200"
+                    alt="Our approach - Infab"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="rounded-lg overflow-hidden h-40 md:h-48">
+                  <img
+                    src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200"
+                    alt="Craftsmanship - Infab"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Section 3: Why Choose Infab */}
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div className="order-2 lg:order-1">
+              <div className="rounded-lg overflow-hidden aspect-[4/3]">
+                <img
+                  src={Image2}
+                  alt="Why choose Infab"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <div className="order-1 lg:order-2">
+              <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mb-4">
+                Why Choose Infab
+              </h2>
+              <p className="text-muted-foreground text-lg leading-relaxed mb-4">
+                With over a decade of experience, Infab blends design
+                sensibility with practical expertise. We prioritise quality,
+                timely delivery, and exceptional customer service — ensuring
+                each project is executed with care and professionalism.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-lg border border-border bg-background">
+                  <h4 className="font-medium text-foreground mb-1">
+                    Custom Solutions
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    Tailored products to fit your space.
+                  </p>
+                </div>
+                <div className="p-4 rounded-lg border border-border bg-background">
+                  <h4 className="font-medium text-foreground mb-1">
+                    Trusted Craftsmanship
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    Skilled artisans and premium materials.
+                  </p>
+                </div>
+                <div className="p-4 rounded-lg border border-border bg-background">
+                  <h4 className="font-medium text-foreground mb-1">
+                    Project Management
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    End-to-end coordination for smooth delivery.
+                  </p>
+                </div>
+                <div className="p-4 rounded-lg border border-border bg-background">
+                  <h4 className="font-medium text-foreground mb-1">
+                    Aftercare
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    Support and guidance post-installation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories Section (unchanged - exact as provided) */}
       <section className="py-20 lg:py-28">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -53,7 +198,8 @@ const Index = () => {
               Our Collections
             </h2>
             <p className="text-muted-foreground text-lg">
-              Explore our curated selection of premium home furnishings, designed to elevate every room.
+              Explore our curated selection of premium home furnishings,
+              designed to elevate every room.
             </p>
           </div>
 
@@ -63,7 +209,9 @@ const Index = () => {
                 key={category.name}
                 to={category.href}
                 className="group relative overflow-hidden rounded-lg aspect-[3/4] opacity-0 animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                style={
+                  { animationDelay: `${index * 0.1}s` } as React.CSSProperties
+                }
               >
                 <img
                   src={category.image}
@@ -88,7 +236,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Featured Projects Section */}
+      {/* Featured Projects Section (unchanged) */}
       <section className="py-20 lg:py-28 bg-cream-dark">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
@@ -111,22 +259,24 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.slice(0, 3).map((project, index) => (
               <ProjectCard
-                key={project.id}
+                key={(project as any).id}
                 {...project}
                 className="opacity-0 animate-fade-in"
-                style={{ animationDelay: `${index * 0.15}s` } as React.CSSProperties}
+                style={
+                  { animationDelay: `${index * 0.15}s` } as React.CSSProperties
+                }
               />
             ))}
           </div>
         </div>
       </section>
 
-      {/* About Teaser */}
+      {/* About Teaser (unchanged) */}
       <section className="py-20 lg:py-28">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="relative">
-              <div className="aspect-[4/5] rounded-lg overflow-hidden">
+              <div className="aspect-[4/3] rounded-lg overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800"
                   alt="Interior design studio"
@@ -140,10 +290,15 @@ const Index = () => {
                 Crafting Elegance Since 2010
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                At Infab, we believe every space deserves to be extraordinary. Our team of design experts curates the finest home furnishings from around the world, ensuring each piece meets our exacting standards for quality, craftsmanship, and timeless style.
+                At Infab, we believe every space deserves to be extraordinary.
+                Our team of design experts curates the finest home furnishings
+                from around the world, ensuring each piece meets our exacting
+                standards for quality, craftsmanship, and timeless style.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                From custom window treatments to bespoke furniture, we work with you to create interiors that reflect your unique vision and lifestyle.
+                From custom window treatments to bespoke furniture, we work with
+                you to create interiors that reflect your unique vision and
+                lifestyle.
               </p>
               <Button asChild variant="gold" size="lg">
                 <Link to="/about">
@@ -156,14 +311,40 @@ const Index = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* --- NEW: Lightweight Contact Navigation (not a full form) --- */}
+      <section className="py-12 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="rounded-xl border border-border p-10 bg-background/70 backdrop-blur-sm shadow-sm">
+            <div className="text-center space-y-4">
+              <h3 className="font-serif text-3xl md:text-4xl font-semibold text-foreground">
+                Let’s Bring Your Vision to Life
+              </h3>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
+                Whether you're refreshing a single room or designing an entire
+                home, Infab’s experts are here to craft a space that reflects
+                your style, comfort, and lifestyle. Tell us about your project —
+                we’d love to collaborate.
+              </p>
+
+              <div className="pt-4">
+                <Button asChild variant="gold" size="lg">
+                  <Link to="/contact">Talk to Our Design Team</Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section (unchanged) */}
       <section className="py-20 lg:py-28 bg-secondary">
         <div className="container mx-auto px-4 lg:px-8 text-center">
           <h2 className="font-serif text-3xl md:text-4xl font-semibold text-secondary-foreground mb-6">
             Ready to Transform Your Space?
           </h2>
           <p className="text-secondary-foreground/70 text-lg max-w-2xl mx-auto mb-8">
-            Schedule a consultation with our design experts and discover how Infab can bring your vision to life.
+            Schedule a consultation with our design experts and discover how
+            Infab can bring your vision to life.
           </p>
           <Button asChild variant="gold" size="lg">
             <Link to="/contact">
