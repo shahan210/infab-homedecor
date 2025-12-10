@@ -3,9 +3,12 @@ import Layout from "@/components/layout/Layout";
 import ProductCard from "@/components/ProductCard";
 import CategoryMenu from "@/components/CategoryMenu";
 import { curtainsProducts, curtainsCategories } from "@/data/products";
+import { useEffect } from "react";
 
 const CurtainsBlinds: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<"all" | "curtains" | "blinds">("all");
+  const [activeCategory, setActiveCategory] = useState<
+    "all" | "curtains" | "blinds"
+  >("all");
 
   // Determine which category ids are blinds vs curtains (based on category name)
   const blindCategoryIds = curtainsCategories
@@ -24,31 +27,53 @@ const CurtainsBlinds: React.FC = () => {
     blindCategoryIds.includes(p.categoryId)
   );
 
+  // Helper: robust scroll to element by id with sticky-header offset + focus for accessibility
+  const scrollToId = (id: string) => {
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) {
+      // fallback to top of products if target not present
+      const top = document.getElementById("products-top");
+      if (top) top.scrollIntoView({ behavior: "smooth", block: "start" });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    // compute sticky header height if any
+    const header = document.querySelector("header");
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+    const offset = 16; // small gap from top
+
+    const targetY =
+      window.pageYOffset +
+      el.getBoundingClientRect().top -
+      headerHeight -
+      offset;
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+
+    // accessibility: move keyboard focus to the section heading after scrolling
+    // make the element focusable temporarily if needed
+    const prevTabIndex = el.getAttribute("tabindex");
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    // focus without scrolling (we already scrolled)
+    el.focus({ preventScroll: true } as FocusOptions);
+    // restore tabindex if it wasn't originally present (leave it if it was intentionally set)
+    if (prevTabIndex === null) el.removeAttribute("tabindex");
+  };
+
   // Handler used by CategoryMenu (supports "curtains" | "blinds" | legacy category ids)
   const handleCategoryClick = (categoryId: string) => {
     if (categoryId === "curtains") {
       setActiveCategory("curtains");
-      const firstCurtain = curtainCategoryIds[0];
-      if (firstCurtain) {
-        const el = document.getElementById(`category-${firstCurtain}`);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        else window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      // Scroll to the stable curtains section id
+      scrollToId("curtains-section");
       return;
     }
 
     if (categoryId === "blinds") {
       setActiveCategory("blinds");
-      const firstBlind = blindCategoryIds[0];
-      if (firstBlind) {
-        // ensure target exists then scroll
-        setTimeout(() => {
-          const el = document.getElementById(`blinds-section`);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 50);
-      }
+      // Scroll to the stable blinds section id
+      scrollToId("blinds-section");
       return;
     }
 
@@ -59,10 +84,25 @@ const CurtainsBlinds: React.FC = () => {
       return;
     }
 
+    // For legacy numeric/string category ids we keep the previous pattern of targeting
+    // an element with id `category-<id>` so existing markup remains compatible.
     const el = document.getElementById(`category-${categoryId}`);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el) {
+      // compute the same offset-aware scroll as above
+      scrollToId(`category-${categoryId}`);
+    } else {
+      // fallback: scroll to curtains or blinds depending on which bucket the categoryId belongs to
+      if (curtainCategoryIds.includes(categoryId))
+        scrollToId("curtains-section");
+      else if (blindCategoryIds.includes(categoryId))
+        scrollToId("blinds-section");
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
-
+  useEffect(() => {
+    // force scroll to top every time this page is mounted
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <Layout>
       {/* Hero Section */}
@@ -76,7 +116,8 @@ const CurtainsBlinds: React.FC = () => {
               className="text-xl text-muted-foreground leading-relaxed opacity-0 animate-fade-in-up"
               style={{ animationDelay: "0.2s" }}
             >
-              Discover our collection of premium window treatments, from flowing sheer curtains to modern motorized blinds.
+              Discover our collection of premium window treatments, from flowing
+              sheer curtains to modern motorized blinds.
             </p>
           </div>
         </div>
@@ -98,11 +139,16 @@ const CurtainsBlinds: React.FC = () => {
             {/* Main Column: Two simple sections (Curtains, then Blinds) */}
             <div className="flex-1">
               {/* Product count (optional — shows total number) */}
-              <div id="products-top" className="mb-6 flex items-center justify-between">
-                <p className="text-muted-foreground">{curtainsProducts.length} products</p>
+              <div
+                id="products-top"
+                className="mb-6 flex items-center justify-between"
+              >
+                <p className="text-muted-foreground">
+                  {curtainsProducts.length} products
+                </p>
               </div>
 
-              {/* Curtains Section */}
+              {/* Curtains Section - stable id */}
               <div id="curtains-section" className="mb-16">
                 <h2 className="font-serif text-2xl font-semibold text-foreground mb-6">
                   Curtains
@@ -118,13 +164,17 @@ const CurtainsBlinds: React.FC = () => {
                       category={""}
                       basePath="/curtains-blinds"
                       className="opacity-0 animate-fade-in"
-                      style={{ animationDelay: `${index * 0.05}s` } as React.CSSProperties}
+                      style={
+                        {
+                          animationDelay: `${index * 0.05}s`,
+                        } as React.CSSProperties
+                      }
                     />
                   ))}
                 </div>
               </div>
 
-              {/* Blinds Section */}
+              {/* Blinds Section - stable id */}
               <div id="blinds-section" className="mb-16">
                 <h2 className="font-serif text-2xl font-semibold text-foreground mb-6">
                   Blinds
@@ -138,7 +188,11 @@ const CurtainsBlinds: React.FC = () => {
                       category={""} // hide category label in listing
                       basePath="/curtains-blinds"
                       className="opacity-0 animate-fade-in"
-                      style={{ animationDelay: `${index * 0.05}s` } as React.CSSProperties}
+                      style={
+                        {
+                          animationDelay: `${index * 0.05}s`,
+                        } as React.CSSProperties
+                      }
                     />
                   ))}
                 </div>

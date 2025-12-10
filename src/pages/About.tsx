@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, Award, Users, Heart, Sparkles } from "lucide-react";
 import { projects } from "@/data/projects";
+import { useEffect } from "react";
 
 const values = [
   {
@@ -32,6 +33,9 @@ const values = [
 ];
 
 const About = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <Layout>
       {/* Hero Section */}
@@ -75,8 +79,8 @@ const About = () => {
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 Today, with a team of talented designers and a showroom in the
-                heart of the Design District, we continue to help clients
-                create spaces that inspire, comfort, and endure.
+                heart of the Design District, we continue to help clients create
+                spaces that inspire, comfort, and endure.
               </p>
             </div>
             <div className="order-1 lg:order-2">
@@ -163,9 +167,11 @@ const About = () => {
                       <h3 className="font-serif text-lg font-medium">
                         {(project as any).title || `Project ${idx + 1}`}
                       </h3>
-                      {((project as any).location || (project as any).subtitle) && (
+                      {((project as any).location ||
+                        (project as any).subtitle) && (
                         <p className="text-sm opacity-90">
-                          {(project as any).location || (project as any).subtitle}
+                          {(project as any).location ||
+                            (project as any).subtitle}
                         </p>
                       )}
                     </div>
@@ -186,8 +192,12 @@ const About = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute left-4 bottom-4 text-white">
-                    <h3 className="font-serif text-lg font-medium">Our Projects</h3>
-                    <p className="text-sm opacity-90">View full project gallery</p>
+                    <h3 className="font-serif text-lg font-medium">
+                      Our Projects
+                    </h3>
+                    <p className="text-sm opacity-90">
+                      View full project gallery
+                    </p>
                   </div>
                 </Link>
               </>

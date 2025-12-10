@@ -6,18 +6,25 @@ interface ProductCardProps {
   id: string;
   name: string;
   image: string;
-  price: string;
+  description: string; // ← NEW
   category: string;
   basePath: string;
   className?: string;
   style?: CSSProperties;
 }
 
+const trimWords = (text: string, limit: number) => {
+  const words = text.split(" ");
+  return words.length > limit
+    ? words.slice(0, limit).join(" ") + "..."
+    : text;
+};
+
 const ProductCard = ({
   id,
   name,
   image,
-  price,
+  description, // ← NEW
   category,
   basePath,
   className,
@@ -39,14 +46,20 @@ const ProductCard = ({
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
+
       <div className="p-4 space-y-2">
         <p className="text-xs uppercase tracking-wider text-muted-foreground">
           {category}
         </p>
+
         <h3 className="font-serif text-lg font-medium text-foreground group-hover:text-gold transition-colors duration-200">
           {name}
         </h3>
-        <p className="text-gold font-medium">{price}</p>
+
+        {/* Description instead of price */}
+        <p className="text-muted-foreground text-sm">
+          {trimWords(description, 10)}
+        </p>
       </div>
     </Link>
   );
