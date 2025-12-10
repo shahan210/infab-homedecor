@@ -116,16 +116,13 @@ const ProductDetail = () => {
               </p>
 
               {/* Short product blurb */}
-              <p className="text-base text-foreground/90">{product.description}</p>
+              <p className="text-base text-foreground/90">
+                {product.description}
+              </p>
 
               {/* Primary CTA cluster */}
               <div className="flex flex-col sm:flex-row gap-3">
-                <Button
-                  asChild
-                  variant="gold"
-                  size="lg"
-                  className="flex-1"
-                >
+                <Button asChild variant="gold" size="lg" className="flex-1">
                   <Link
                     to={{
                       pathname: "/contact",
@@ -138,18 +135,17 @@ const ProductDetail = () => {
                     Enquire about this design
                   </Link>
                 </Button>
-
+                {/* add whatapp no  */}
                 <Button asChild variant="outline" size="lg" className="flex-1">
-                  <Link
-                    to={{
-                      pathname: "/book-consultation",
-                    }}
-                    state={{
-                      prefill: { productId: product.id, productName: product.name },
-                    }}
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(
+                      `Hello! I'm interested in ${product.name}. Could you assist me?`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    Book a free design consult
-                  </Link>
+                    Book a design consult
+                  </a>
                 </Button>
               </div>
             </div>
@@ -174,7 +170,10 @@ const ProductDetail = () => {
 
               <ul className="space-y-3">
                 {product.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-muted-foreground">
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 text-muted-foreground"
+                  >
                     <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-gold" />
                     <span>{feature}</span>
                   </li>
@@ -191,7 +190,9 @@ const ProductDetail = () => {
                 {product.details.map((detail, i) => (
                   <div key={i} className="flex justify-between">
                     <span className="text-sm">{detail.label}</span>
-                    <span className="text-foreground font-medium">{detail.value}</span>
+                    <span className="text-foreground font-medium">
+                      {detail.value}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -219,14 +220,25 @@ const ProductDetail = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {/* show the main image and some other product images from the same collection where available */}
             <div className="h-36 rounded-lg overflow-hidden bg-muted">
-              <img src={product.image} alt={`${product.name} - main`} className="w-full h-full object-cover" />
+              <img
+                src={product.image}
+                alt={`${product.name} - main`}
+                className="w-full h-full object-cover"
+              />
             </div>
             {products
               .filter((p) => p.id !== product.id)
               .slice(0, 3)
               .map((p) => (
-                <div key={p.id} className="h-36 rounded-lg overflow-hidden bg-muted">
-                  <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
+                <div
+                  key={p.id}
+                  className="h-36 rounded-lg overflow-hidden bg-muted"
+                >
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               ))}
           </div>
@@ -242,7 +254,8 @@ const ProductDetail = () => {
                 Ready to transform your windows?
               </h4>
               <p className="text-muted-foreground">
-                Our designers are happy to advise on fabric, linings and layout — no hard sell, just great suggestions.
+                Our designers are happy to advise on fabric, linings and layout
+                — no hard sell, just great suggestions.
               </p>
             </div>
 
@@ -251,7 +264,7 @@ const ProductDetail = () => {
                 <Link to="/contact">Start an enquiry</Link>
               </Button>
               <Button asChild variant="outline">
-                <Link to="/showroom">Visit our showroom</Link>
+                <Link to="/contact">Visit our showroom</Link>
               </Button>
             </div>
           </div>
