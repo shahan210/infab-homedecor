@@ -80,7 +80,7 @@ const About = () => {
               </p>
             </div>
             <div className="order-1 lg:order-2">
-              <div className="aspect-square rounded-lg overflow-hidden">
+              <div className="aspect-[4/3] rounded-lg overflow-hidden ">
                 <img
                   src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800"
                   alt="Infab showroom"
@@ -206,7 +206,7 @@ const About = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 lg:py-28 bg-secondary">
+      {/* <section className="py-20 lg:py-28 bg-secondary">
         <div className="container mx-auto px-4 lg:px-8 text-center">
           <h2 className="font-serif text-3xl md:text-4xl font-semibold text-secondary-foreground mb-6">
             Let's Create Something Beautiful
@@ -221,7 +221,7 @@ const About = () => {
             </Link>
           </Button>
         </div>
-      </section>
+      </section> */}
     </Layout>
   );
 };
