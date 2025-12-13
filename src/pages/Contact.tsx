@@ -98,10 +98,10 @@ const Contact = () => {
                         Phone
                       </h3>
                       <a
-                        href="tel:+1234567890"
+                        href="tel:+91 7736953532"
                         className="text-muted-foreground text-sm hover:text-gold transition-colors"
                       >
-                        +1 (234) 567-890
+                        +91 7736953532
                       </a>
                     </div>
                   </div>
@@ -202,7 +202,7 @@ const Contact = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+1 (234) 567-890"
+                        placeholder="Phone number"
                         className="h-12"
                       />
                     </div>

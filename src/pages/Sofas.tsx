@@ -1,5 +1,6 @@
 // src/pages/SofasPage.tsx
 import { useEffect } from "react";
+import { Helmet } from "react-helmet";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -19,6 +20,17 @@ const SofasPage: React.FC = () => {
 
   return (
     <Layout>
+      <Helmet>
+        <title>Premium Sofas & Seating - Custom Upholstery | Infab Homedecor</title>
+        <meta
+          name="description"
+          content="Discover our collection of premium sofas and seating. Comfort, craft, and character in every piece. Custom upholstery and thoughtful design."
+        />
+        <meta
+          name="keywords"
+          content="sofas, premium seating, custom upholstery, luxury sofas, comfortable seating, home furniture, interior design"
+        />
+      </Helmet>
       {/* Hero */}
       <section className="py-16 lg:py-24 bg-cream-dark">
         <div className="container mx-auto px-4 lg:px-8">

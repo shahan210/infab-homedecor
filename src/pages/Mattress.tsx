@@ -1,5 +1,6 @@
 // src/pages/Mattress.tsx
 import { useEffect } from "react";
+import { Helmet } from "react-helmet";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -19,6 +20,17 @@ const Mattress: React.FC = () => {
 
   return (
     <Layout>
+      <Helmet>
+        <title>Premium Mattresses - Better Sleep Solutions | Infab Homedecor</title>
+        <meta
+          name="description"
+          content="Experience better sleep with our premium mattresses. Thoughtfully engineered for comfort and support. Quality materials and expert construction."
+        />
+        <meta
+          name="keywords"
+          content="mattresses, premium mattresses, sleep solutions, quality mattresses, comfortable mattresses, bedroom furniture, sleep comfort"
+        />
+      </Helmet>
       {/* Hero */}
       <section className="py-16 lg:py-24 bg-cream-dark">
         <div className="container mx-auto px-4 lg:px-8">

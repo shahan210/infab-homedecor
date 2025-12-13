@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
@@ -11,6 +11,9 @@ import CurtainsBlinds from "./pages/CurtainsBlinds";
 import Sofas from "./pages/Sofas";
 import Mattress from "./pages/Mattress";
 import Accessories from "./pages/Accessories";
+import Comforter from "./pages/Comforter";
+import Bedcovers from "./pages/Bedcovers";
+import Decors from "./pages/Decors";
 import ProductDetail from "./pages/ProductDetail";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -34,7 +37,10 @@ const App = () => (
           <Route path="/sofas/:id" element={<ProductDetail />} />
           <Route path="/mattress" element={<Mattress />} />
           <Route path="/mattress/:id" element={<ProductDetail />} />
-          <Route path="/accessories" element={<Accessories />} />
+          <Route path="/accessories" element={<Navigate to="/accessories/comforter" replace />} />
+          <Route path="/accessories/comforter" element={<Comforter />} />
+          <Route path="/accessories/bedcovers" element={<Bedcovers />} />
+          <Route path="/accessories/decors" element={<Decors />} />
           <Route path="/accessories/:id" element={<ProductDetail />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
