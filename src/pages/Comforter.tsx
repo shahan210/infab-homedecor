@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, Shield, Sparkles, Wind, Leaf } from "lucide-react";
 import { projects } from "@/data/projects";
+import Pic2 from "../assests/Image/Pic_2.jpg";
 
 const Comforter: React.FC = () => {
   useEffect(() => {
@@ -117,7 +118,7 @@ const Comforter: React.FC = () => {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
               <img
-                src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&q=80"
+                src={Pic2}
                 alt="Comforter details"
                 className="rounded-2xl shadow-2xl w-full h-[500px] object-cover"
               />

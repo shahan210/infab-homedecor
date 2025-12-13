@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, Star, Palette, Scissors, Heart } from "lucide-react";
 import { projects } from "@/data/projects";
+import Pic3 from "../assests/Image/Pic_3.jpg";
 
 const Bedcovers: React.FC = () => {
   useEffect(() => {
@@ -123,7 +124,7 @@ const Bedcovers: React.FC = () => {
             <div className="relative">
               <div className="absolute -inset-4 bg-gold/10 rounded-3xl -z-10" />
               <img
-                src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80"
+                src={Pic3}
                 alt="Bedcover details"
                 className="rounded-2xl shadow-2xl w-full h-[450px] object-cover"
               />

@@ -8,6 +8,11 @@ import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import Image1 from "../assests/Image/Pic_7.jpg";
 import Image2 from "../assests/Image/Pic_4.jpg";
+import Pic1 from "../assests/Image/Pic_1.jpg";
+import Pic2 from "../assests/Image/Pic_2.jpg";
+import Pic3 from "../assests/Image/Pic_3.jpg";
+import Pic5 from "../assests/Image/Pic_5.jpg";
+import Pic6 from "../assests/Image/Pic_6.jpg";
 import { motion, Variants } from "framer-motion";
 
 /**
@@ -19,25 +24,25 @@ const categories = [
   {
     name: "Curtains & Blinds",
     description: "Elegant window treatments for every style",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600",
+    image: Pic1,
     href: "/curtains-blinds",
   },
   {
     name: "Sofas",
     description: "Luxurious seating for modern living",
-    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600",
+    image: Pic2,
     href: "/sofas",
   },
   {
     name: "Mattress",
     description: "Premium comfort for restful nights",
-    image: "https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600",
+    image: Pic3,
     href: "/mattress",
   },
   {
     name: "Accessories",
     description: "Finishing touches that complete your space",
-    image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600",
+    image: Pic5,
     href: "/accessories",
   },
 ];
@@ -133,14 +138,14 @@ const Index: React.FC = () => {
               <div className="flex flex-col gap-4">
                 <div className="rounded-lg overflow-hidden h-40 md:h-48">
                   <img
-                    src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200"
+                    src={Pic6}
                     alt="Our approach - Infab"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="rounded-lg overflow-hidden h-40 md:h-48">
                   <img
-                    src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200"
+                    src={Pic1}
                     alt="Craftsmanship - Infab"
                     className="w-full h-full object-cover"
                   />
@@ -331,7 +336,7 @@ const Index: React.FC = () => {
             <div className="relative">
               <div className="aspect-[4/3] rounded-lg overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800"
+                  src={Pic5}
                   alt="Interior design studio"
                   className="h-full w-full object-cover"
                 />

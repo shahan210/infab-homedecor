@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Award, Users, Heart, Sparkles } from "lucide-react";
 import { projects } from "@/data/projects";
 import { useEffect } from "react";
+import Pic6 from "../assests/Image/Pic_6.jpg";
+import Pic2 from "../assests/Image/Pic_2.jpg";
 
 const values = [
   {
@@ -86,7 +88,7 @@ const About = () => {
             <div className="order-1 lg:order-2">
               <div className="aspect-[4/3] rounded-lg overflow-hidden ">
                 <img
-                  src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800"
+                  src={Pic6}
                   alt="Infab showroom"
                   className="h-full w-full object-cover"
                 />
@@ -149,7 +151,7 @@ const About = () => {
                 const img =
                   (project as any).images && (project as any).images.length
                     ? (project as any).images[0]
-                    : "https://images.unsplash.com/photo-1493666438817-866a91353ca9?w=1200";
+                    : Pic2;
 
                 return (
                   <Link
@@ -186,7 +188,7 @@ const About = () => {
                   className="group block rounded-lg overflow-hidden relative shadow-sm"
                 >
                   <img
-                    src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?w=1200"
+                    src={Pic2}
                     alt="Project fallback"
                     className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105"
                   />
